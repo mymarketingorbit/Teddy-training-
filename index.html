@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teddy's training</title>
+<meta name="theme-color" content="#3552d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Teddy">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6ff,#10142b);--card:light-dark(#fff,#1b2142);--ink:light-dark(#141a3a,#eef0ff);--mut:light-dark(#5a6189,#a7aed6);
+--blue:#3552d6;--blue2:light-dark(#e3e8ff,#273064);--sun:#ffc93c;--pink:#ff6b8b;--ok:#1f9d63;--line:light-dark(#dfe3f5,#2d3463)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 14px;background:var(--blue2);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 11px;min-height:44px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--blue);color:#fff;padding:22px 0 26px}
+.top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.pic{width:112px;height:112px;flex:none;border-radius:50%;object-fit:cover;border:5px solid var(--sun);background:var(--sun)}
+.who{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who select{width:auto;background:#fff1;border-color:#fff5;color:#fff}
+.who select option{color:#141a3a}
+header h1{font-size:clamp(32px,6vw,50px)}
+header p{margin:4px 0 0;opacity:.9}
+.ghost{background:#fff2;color:#fff}
+.due{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.due{gap:8px}.due div{padding:10px}.due b{font-size:22px}.due small{font-size:13px}.pic{width:80px;height:80px}.top{gap:12px}.who{margin-left:0}}
+.due div{background:#fff1;border-radius:18px;padding:14px 16px}
+.due b{display:block;font:600 clamp(26px,4.4vw,38px)/1.05 Fredoka,sans-serif}
+.due small{opacity:.85;font-size:14px}
+.due .hot{background:var(--sun);color:#141a3a}
+.log{background:var(--sun);padding:18px 0}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.btns button{background:#fff;color:#141a3a;min-height:64px;font-size:17px;display:flex;align-items:center;gap:10px;justify-content:center;box-shadow:0 2px 0 #0002}
+.btns button i{width:14px;height:14px;border-radius:50%;flex:none}
+.opts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center;color:#141a3a}
+.opts input{flex:1 1 200px;background:#fff;color:#141a3a;border-color:#0002}
+.opts input[type=time]{flex:0 1 150px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav button{background:none;flex:none}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+main{padding:22px 0 60px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;padding:18px;border:2px solid var(--line)}
+.card h2{font-size:24px;margin-bottom:12px}
+.muted{color:var(--mut);font-size:14px}
+ul.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.tl li:last-child{border:0}
+.tl time{font-weight:800;width:4.2em;flex:none}
+.tl .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.tl .x{margin-left:auto;background:none;color:var(--mut);min-width:44px;padding:0}
+.bars div{display:grid;grid-template-columns:3.4em minmax(0,1fr) 3.6em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bars span{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--blue2)}
+.bars em{background:var(--ok)}.bars s{background:var(--pink)}
+.key{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:8px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.big{font:600 44px/1 Fredoka,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--blue2);border-radius:16px;padding:12px}
+.stats b{font:600 30px/1 Fredoka,sans-serif;display:block}
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.cmd h3{font-size:22px}
+.cue{display:inline-block;background:var(--sun);color:#141a3a;border-radius:8px;padding:1px 9px;font-weight:800;margin:6px 0}
+.cmd p{margin:6px 0}
+.stage{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stage button{flex:1;font-size:14px;padding:6px 8px}
+.stage button[aria-pressed=true]{background:var(--blue);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{font-size:14px}
+.prog{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--blue2);margin:8px 0 18px}
+.prog em{background:var(--ok)}.prog s{background:var(--sun)}
+ol.rules{margin:0;padding-left:1.4em}
+.rules li{padding:8px 0;border-bottom:1px solid var(--line)}
+.rules li div{display:flex;gap:8px;align-items:flex-start}
+.rules li span{flex:1}
+.rules li button{background:none;color:var(--mut);min-width:44px;padding:0;min-height:32px}
+form.add{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+form.add input{flex:1 1 220px}
+.pri{background:var(--blue);color:#fff}
+.sched li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sched{list-style:none;padding:0;margin:0}
+.sched b{color:var(--blue)}
+:root[data-theme=dark] .sched b{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sched b{color:var(--sun)}}
+dialog{border:0;border-radius:20px;padding:20px;background:var(--card);color:var(--ink);width:min(520px,92vw)}
+dialog::backdrop{background:#0008}
+dialog label{display:block;margin:10px 0 4px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141a3a;color:#fff;border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:20;box-shadow:0 6px 24px #0005}
+.toast button{background:var(--sun);color:#141a3a}
+.toast[hidden],.banner[hidden]{display:none}
+.banner{background:var(--pink);color:#fff;padding:8px 0;font-weight:700}
+@media(prefers-reduced-motion:no-preference){.btns button:active{transform:translateY(2px)}}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:6px 0 14px}
+.choice div{background:var(--blue2);border-radius:16px;padding:16px}
+.choice h3{font-size:22px}
+.steps{padding-left:1.3em}.steps li{margin:8px 0}
+pre{background:var(--blue2);border-radius:12px;padding:10px;font-size:13px;overflow-x:auto;margin:8px 0}
+textarea{font-family:ui-monospace,monospace;font-size:14px}
+dialog{max-height:90vh;overflow:auto}
+.share{margin-top:20px;border-top:2px solid var(--line);padding-top:14px}
+.share h3{font-size:20px}
+a{color:var(--blue)}
+body{padding-bottom:env(safe-area-inset-bottom)}
+</style>
+</head>
+<body>
+<div id="banner" class="banner" hidden><div class="wrap" id="bannerText"></div></div>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <img class="pic" src="teddy.jpg" alt="Teddy">
+   <div>
+    <h1 id="pupName">Teddy</h1>
+    <p id="pupAge">Pad training and basic manners, one shared log for the family</p>
+   </div>
+   <div class="who" id="whoBox">
+    <label for="who">Logging as</label>
+    <select id="who"></select>
+    <button class="ghost" id="setBtn" type="button">Settings</button>
+   </div>
+  </div>
+  <div class="due" id="dueRow">
+   <div id="dueBox"><small>Next pad break</small><b id="dueTxt">–</b><small id="dueSub">Log a wee to start the timer</small></div>
+   <div><small>Last wee</small><b id="lastPee">–</b><small id="lastPeeSub">&nbsp;</small></div>
+   <div><small>On pad today</small><b id="todayRate">–</b><small id="todaySub">&nbsp;</small></div>
+  </div>
+ </div>
+</header>
+
+<section id="setup" class="wrap" hidden>
+ <div class="card" style="margin-top:22px">
+  <h2>Welcome! How will you use it?</h2>
+  <div class="choice">
+   <div>
+    <h3>Just this phone</h3>
+    <p>Works straight away. Everything stays on this device only, so the family won't see your entries.</p>
+    <button type="button" class="pri" id="goLocal">Start on this phone</button>
+   </div>
+   <div>
+    <h3>Share with the family</h3>
+    <p>Everyone's phone shows the same log, live. Takes about 5 minutes to set up once, using a free Google Firebase account. Family members then just tap an invite link.</p>
+    <button type="button" class="pri" id="goSync">Set up family sharing</button>
+   </div>
+  </div>
+  <p class="muted">Got an invite link from someone in your family? Open that link instead and you'll join their log.</p>
+ </div>
+</section>
+
+<dialog id="syncDlg">
+ <h2>Set up family sharing</h2>
+ <p class="muted" style="margin-top:4px">Do this once, on a computer if you can. It's free and doesn't need a card.</p>
+ <ol class="steps">
+  <li>Go to <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, sign in with a Google account and click <b>Create a project</b>. Call it anything, e.g. "puppy". You can switch Google Analytics off.</li>
+  <li>In the left menu open <b>Build → Firestore Database</b>, click <b>Create database</b>, pick the location nearest you and choose <b>production mode</b>.</li>
+  <li>Open the <b>Rules</b> tab, replace everything with the rules below, and click <b>Publish</b>.
+   <pre id="rulesTxt">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /families/{family}/{rest=**} {
+      allow read, write: if family.size() >= 16;
+    }
+  }
+}</pre>
+   <button type="button" id="copyRules">Copy rules</button></li>
+  <li>Click the gear icon → <b>Project settings</b>. Under <b>Your apps</b> click the web icon <b>&lt;/&gt;</b>, give it a name and click <b>Register app</b>. Copy the whole <b>firebaseConfig</b> block it shows.</li>
+  <li>Paste it here:</li>
+ </ol>
+ <textarea id="cfgTxt" rows="7" placeholder="const firebaseConfig = {&#10;  apiKey: &quot;…&quot;,&#10;  projectId: &quot;…&quot;,&#10;  …&#10;};"></textarea>
+ <p class="muted" id="cfgMsg"></p>
+ <div class="row" style="justify-content:flex-end">
+  <button type="button" id="syncCancel">Cancel</button>
+  <button type="button" class="pri" id="syncGo">Connect</button>
+ </div>
+</dialog>
+
+<div id="app" hidden>
+<div class="log">
+ <div class="wrap">
+  <div class="btns" id="btns"></div>
+  <div class="opts">
+   <label for="when">Time</label><input id="when" type="time" aria-label="Time, leave blank for now">
+   <input id="note" placeholder="Note (optional), e.g. woke from nap">
+  </div>
+ </div>
+</div>
+
+<nav><div class="wrap" role="tablist">
+ <button role="tab" data-t="today" aria-selected="true">Today</button>
+ <button role="tab" data-t="commands" aria-selected="false">Commands</button>
+ <button role="tab" data-t="rules" aria-selected="false">House rules</button>
+ <button role="tab" data-t="schedule" aria-selected="false">Daily routine</button>
+</div></nav>
+
+<main class="wrap">
+ <section id="today">
+  <div class="grid">
+   <div class="card">
+    <h2>Today's log</h2>
+    <ul class="tl" id="tl"><li class="muted">Loading…</li></ul>
+   </div>
+   <div>
+    <div class="card">
+     <h2>Pad success, last 7 days</h2>
+     <div class="bars" id="bars"></div>
+     <div class="key"><span><i style="background:var(--ok)"></i>On the pad</span><span><i style="background:var(--pink)"></i>Accident</span></div>
+    </div>
+    <div class="card" style="margin-top:20px">
+     <h2>When to take him to the pad</h2>
+     <p style="margin:0">Straight after he <b>wakes up</b>, <b>eats or drinks</b>, <b>plays</b> or gets excited, and at least every couple of hours. Sniffing and circling means go now. Praise quietly and treat the moment he finishes on the pad.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="commands" hidden>
+  <div class="card">
+   <h2>Commands everyone uses</h2>
+   <p class="muted" style="margin:0">Same word, same hand signal, every person. Tap <b>Practised</b> after a 3 to 5 minute session so everyone can see what's been worked on.</p>
+   <div class="prog" id="prog"></div>
+   <div class="cmds" id="cmds"></div>
+   <form class="add" id="addCmd">
+    <input id="cmdName" placeholder="New command, e.g. Paw" required>
+    <input id="cmdCue" placeholder="Exact word to say">
+    <button class="pri">Add command</button>
+   </form>
+  </div>
+ </section>
+
+ <section id="rules" hidden>
+  <div class="card">
+   <h2>House rules we all stick to</h2>
+   <p class="muted" style="margin-top:0">Puppies learn fastest when every person does the same thing. Edit these together.</p>
+   <ol class="rules" id="rulesList"></ol>
+   <form class="add" id="addRule">
+    <input id="ruleTxt" placeholder="Add a rule, e.g. No puppy on the sofa" required>
+    <button class="pri">Add rule</button>
+   </form>
+  </div>
+ </section>
+
+ <section id="schedule" hidden>
+  <div class="grid">
+   <div class="card">
+    <h2>A day at 13 weeks</h2>
+    <p class="muted" style="margin-top:0">A suggested starting point. Puppies this age need 18 to 20 hours of sleep and about 3 to 4 meals.</p>
+    <ul class="sched" id="sched"></ul>
+   </div>
+   <div class="card">
+    <h2>Training tips</h2>
+    <ul style="padding-left:1.2em;margin:0">
+     <li>Keep sessions to 3 to 5 minutes, a few times a day.</li>
+     <li>Reward within 2 seconds with a tiny, soft treat.</li>
+     <li>Say the cue word once. If he doesn't respond, help him, don't repeat it.</li>
+     <li>End every session on something he gets right.</li>
+     <li>Accidents: no telling off. Clean with an enzyme cleaner so he doesn't return to the spot.</li>
+     <li>Train before meals, when he's a little hungry and keen.</li>
+     <li>Ask your vet before walks on the ground outside until his vaccinations are complete.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+
+<dialog id="setDlg">
+ <form id="setForm" method="dialog">
+  <h2>Settings</h2>
+  <label for="sName">Puppy's name</label><input id="sName" placeholder="Name">
+  <label for="sBorn">Date of birth</label><input id="sBorn" type="date">
+  <label for="sInt">Pad break every (minutes)</label><input id="sInt" type="number" min="30" max="300" step="15">
+  <label for="sFam">Family members (comma separated)</label><input id="sFam" placeholder="Mum, Dad, Sam">
+  <div class="row" style="justify-content:flex-end;margin-top:16px">
+   <button type="button" id="setCancel">Cancel</button>
+   <button class="pri" id="setSave" type="button">Save</button>
+  </div>
+  <div class="share">
+   <h3>Family sharing</h3>
+   <p class="muted" id="shareTxt"></p>
+   <div class="row" id="shareBtns"></div>
+  </div>
+ </form>
+</dialog>
+
+<div id="toast" class="toast" hidden><span id="toastTxt"></span><button id="toastUndo" type="button">Undo</button></div>
+
+<script type="module">
+const FB='https://www.gstatic.com/firebasejs/10.12.2/';
+const TYPES={
+ pee:{l:'Wee on pad',c:'#1f9d63'},
+ poo:{l:'Poo on pad',c:'#0d7a4a'},
+ acc:{l:'Accident',c:'#ff6b8b'},
+ eat:{l:'Meal',c:'#ff9f1c'},
+ drink:{l:'Drink',c:'#4cc9f0'},
+ nap:{l:'Nap',c:'#7b6cf6'},
+ wake:{l:'Woke up',c:'#ffc93c'},
+ play:{l:'Play',c:'#3552d6'},
+};
+const SCHED=[
+ ['6:30','Wake up, straight to the pad. Praise and treat.'],
+ ['6:45','Breakfast, then pad again within 15 minutes.'],
+ ['7:15','Play and a short training session (sit, name).'],
+ ['7:45','Pad break, then nap in the crate or pen.'],
+ ['9:45','Wake, pad, quiet play and chew time.'],
+ ['10:30','Nap.'],
+ ['12:00','Wake, pad. Lunch, then pad again.'],
+ ['12:30','Training session (come, leave it), gentle play.'],
+ ['13:15','Pad, then nap.'],
+ ['15:15','Wake, pad, explore new sounds and textures.'],
+ ['16:00','Training session, then nap.'],
+ ['17:30','Wake, pad. Dinner, then pad again.'],
+ ['18:00','Family play and handling (paws, ears, mouth).'],
+ ['19:00','Nap.'],
+ ['21:00','Pad, calm time. Water up about an hour before bed.'],
+ ['22:30','Last pad break, then bed. Expect one night-time wee.'],
+];
+const START_CMDS=[
+ ['Name','Teddy','None, just his name in a happy voice','Say "Teddy" once. The moment he looks at you, say "yes" and treat. Never use his name to tell him off.'],
+ ['Sit','Sit','Flat palm moving upwards','Hold a treat at his nose and move it slowly up and back over his head. As his bottom touches the floor, say "yes" and treat. Add the word once he does it reliably.'],
+ ['Down','Down','Flat palm moving to the floor','From a sit, lower a treat from his nose straight down to the floor between his paws, then slowly away. Reward the moment his elbows touch down.'],
+ ['Come','Come','Both arms open wide','Crouch, sound excited and say "come" once. Reward with the best treat and a fuss when he reaches you. Only call when you\'re sure he\'ll come, and never call him to something he dislikes.'],
+ ['Leave it','Leave it','Closed fist','Hold a treat in a closed fist. Let him sniff and lick. The second he backs off, say "yes" and reward from your other hand. Never let him have the item he left.'],
+ ['Drop it','Drop it','Open hand under his mouth','While he holds a toy, show a treat at his nose. When he lets go, say "drop it", treat, then give the toy back so letting go pays off.'],
+ ['Off','Off','Point to the floor','For jumping up or getting on furniture. Lure him back to the floor and reward four paws down. Use "off", not "down", so the two never get mixed up.'],
+ ['Touch','Touch','Flat palm held out to the side','Hold your palm a few centimetres from his nose. When he bumps it with his nose, say "yes" and treat. Great for moving him around without pulling.'],
+ ['Settle','Settle','Point to his bed','When he lies calmly on his bed or mat, quietly drop a treat between his paws. Over time say "settle" as he lies down. Builds calm time in the evenings.'],
+ ['Go potty','Be quick','None','Say it calmly as he starts to go on the pad, then praise and treat right after he finishes. Over time the word helps him go on cue.'],
+];
+const START_RULES=[
+ 'Everyone uses the exact cue words and hand signals on the Commands tab.',
+ 'Pad breaks after waking, eating, drinking and play. Log every wee and poo so we all know when he last went.',
+ 'Accidents: no telling off, no rubbing his nose in it. Clean up with enzyme cleaner and log it.',
+ 'Jumping up gets no attention. Fuss only when all four paws are on the floor.',
+ 'Biting: if teeth touch skin, say "oops", stop play for a few seconds, then offer a chew toy.',
+ 'No feeding from the table or the kitchen counter.',
+ 'The crate or pen is a happy place, never a punishment.',
+ 'Decide together: is he allowed on the sofa and beds? Write the answer here.',
+];
+const STAGES=['New','Learning','Got it'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hm=t=>{const d=new Date(t);return d.getHours()+':'+pad(d.getMinutes())};
+const dayStart=(off=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-off);return d.getTime()};
+const dur=m=>{m=Math.round(Math.abs(m));return m<60?m+' min':Math.floor(m/60)+'h '+pad(m%60)+'m'};
+const uid=(n=10)=>{const a=crypto.getRandomValues(new Uint8Array(n));return Array.from(a,b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const fail=e=>toast('Could not save: '+(e?.message||e));
+
+let st=null,settings={},logs=[],cmds=[],rules=[],gotLogs=false;
+
+/* ---------- storage: this phone only ---------- */
+function localStore(){
+ const K='pup-data-v1';let data;try{data=JSON.parse(ls.get(K))||{}}catch(e){data={}}
+ const subs={};
+ const list=c=>Object.entries(data[c]||{}).map(([id,v])=>({id,...v}));
+ const emit=c=>(subs[c]||[]).forEach(f=>f(c==='log'?list(c).sort((a,b)=>b.at-a.at):list(c)));
+ const save=c=>{if(c==='log'){const cut=dayStart(90);for(const[id,v]of Object.entries(data.log||{}))if(v.at<cut)delete data.log[id]}ls.set(K,JSON.stringify(data));emit(c)};
+ return{mode:'local',empty:!Object.keys(data).length,
+  sub(c,f){(subs[c]=subs[c]||[]).push(f);f(c==='log'?list(c).sort((a,b)=>b.at-a.at):list(c))},
+  async set(c,id,v){(data[c]=data[c]||{})[id]=v;save(c)},
+  async update(c,id,v){data[c]=data[c]||{};data[c][id]={...data[c][id],...v};save(c)},
+  async del(c,id){if(data[c])delete data[c][id];save(c)}};
+}
+
+/* ---------- storage: shared with the family (Firebase) ---------- */
+async function fireStore(cfg,fam){
+ const {initializeApp}=await import(FB+'firebase-app.js');
+ const F=await import(FB+'firebase-firestore.js');
+ const app=initializeApp(cfg);
+ let fs;try{fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){fs=F.getFirestore(app)}
+ const col=c=>F.collection(fs,'families',fam,c),d=(c,id)=>F.doc(fs,'families',fam,c,id);
+ return{mode:'sync',
+  sub(c,f,err){const q=c==='log'?F.query(col(c),F.where('at','>=',dayStart(7)),F.orderBy('at','desc')):col(c);
+   return F.onSnapshot(q,s=>f(s.docs.map(x=>({id:x.id,...x.data()}))),err)},
+  set:(c,id,v)=>F.setDoc(d(c,id),v),
+  update:(c,id,v)=>F.updateDoc(d(c,id),v),
+  del:(c,id)=>F.deleteDoc(d(c,id)),
+  async isEmpty(){const s=await F.getDocFromServer(d('meta','settings'));return !s.exists()}};
+}
+
+function seed(){
+ st.set('meta','settings',{name:'Teddy',born:'2026-09-20',interval:120,family:[]}).catch(fail);
+ START_CMDS.forEach(([name,cue,signal,how],i)=>st.set('commands','c'+pad(i+1),{name,cue,signal,how,stage:0,order:i+1}).catch(fail));
+ START_RULES.forEach((text,i)=>st.set('rules','r'+pad(i+1),{text,order:i+1}).catch(fail));
+}
+
+function parseCfg(t){
+ const o={};for(const k of['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId']){const m=t.match(new RegExp(k+'["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]}
+ return o.apiKey&&o.projectId&&o.appId?o:null;
+}
+const inviteLink=()=>{const c=JSON.parse(ls.get('pup-cfg')),f=ls.get('pup-fam');return location.origin+location.pathname+'#join='+btoa(JSON.stringify({c,f}))};
+
+/* ---------- UI ---------- */
+$('sched').innerHTML=SCHED.map(([t,s])=>`<li><b>${t}</b><span>${s}</span></li>`).join('');
+$('btns').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" data-k="${k}"><i style="background:${v.c}"></i>${v.l}</button>`).join('');
+
+function banner(t){$('bannerText').textContent=t;$('banner').hidden=!t}
+let toastT,undoFn;
+function toast(t,undo){$('toastTxt').textContent=t;$('toastUndo').hidden=!undo;undoFn=undo;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}
+$('toastUndo').onclick=()=>{undoFn&&undoFn();$('toast').hidden=true};
+
+function family(){const f=(settings.family||[]).filter(Boolean);return f.length?f:['Me']}
+function renderWho(){const f=family(),cur=ls.get('pup-who');$('who').innerHTML=f.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('')}
+$('who').onchange=e=>ls.set('pup-who',e.target.value);
+
+function renderHead(){
+ $('pupName').textContent=settings.name||'Teddy';
+ document.title=(settings.name||'Teddy')+"'s training";
+ if(settings.born){const w=Math.floor((Date.now()-new Date(settings.born+'T00:00').getTime())/6048e5);$('pupAge').textContent=w+' weeks old · pad training and basic manners'}
+ else $('pupAge').textContent='Tap Settings to add his birthday';
+ renderWho();
+}
+
+function renderDue(){
+ const iv=+settings.interval||120;
+ const last=logs.find(l=>l.type==='pee'||l.type==='acc');
+ if(!last){$('dueTxt').textContent='–';$('dueSub').textContent='Log a wee to start the timer';$('lastPee').textContent='–';$('lastPeeSub').innerHTML='&nbsp;';$('dueBox').className=''}
+ else{
+  const ago=(Date.now()-last.at)/6e4,left=iv-ago;
+  $('lastPee').textContent=ago<1?'Just now':dur(ago)+' ago';
+  $('lastPeeSub').textContent=hm(last.at)+(last.type==='acc'?' · accident':' · on pad')+(last.by?' · '+last.by:'');
+  if(left>0){$('dueTxt').textContent='in '+dur(left);$('dueSub').textContent='Around '+hm(last.at+iv*6e4);$('dueBox').className=left<15?'hot':''}
+  else{$('dueTxt').textContent='Now';$('dueSub').textContent=dur(-left)+' overdue · take him to the pad';$('dueBox').className='hot'}
+ }
+ const t=logs.filter(l=>l.at>=dayStart());
+ const ok=t.filter(l=>l.type==='pee'||l.type==='poo').length,bad=t.filter(l=>l.type==='acc').length;
+ $('todayRate').textContent=ok+bad?Math.round(ok/(ok+bad)*100)+'%':'–';
+ $('todaySub').textContent=ok+' on pad · '+bad+' accident'+(bad===1?'':'s');
+}
+
+function renderLog(){
+ const t=logs.filter(l=>l.at>=dayStart());
+ $('tl').innerHTML=!gotLogs?'<li class="muted">Loading…</li>':t.length?t.map(l=>{
+  const ty=TYPES[l.type]||{l:l.type==='train'?'Training: '+l.note:l.type,c:'#3552d6'};
+  const note=l.type==='train'?'':l.note;
+  return `<li><time>${hm(l.at)}</time><span class="dot" style="background:${ty.c}"></span><span><b>${esc(ty.l)}</b>${note?' · '+esc(note):''}<br><span class="muted">${esc(l.by||'')}</span></span><button class="x" data-del="${esc(l.id)}" aria-label="Delete entry">✕</button></li>`}).join(''):'<li class="muted">Nothing logged yet today. Tap a button above.</li>';
+ let rows='';
+ for(let i=6;i>=0;i--){
+  const s=dayStart(i),e=dayStart(i-1),d=logs.filter(l=>l.at>=s&&l.at<e);
+  const ok=d.filter(l=>l.type==='pee'||l.type==='poo').length,bad=d.filter(l=>l.type==='acc').length,n=ok+bad;
+  const lab=i===0?'Today':new Date(s).toLocaleDateString(undefined,{weekday:'short'});
+  rows+=`<div><span class="muted">${lab}</span><span>${n?`<em style="width:${ok/n*100}%"></em><s style="width:${bad/n*100}%"></s>`:''}</span><span class="muted">${n?Math.round(ok/n*100)+'%':'–'}</span></div>`;
+ }
+ $('bars').innerHTML=rows;
+ renderDue();
+}
+
+function lastPractised(name){const l=logs.find(x=>x.type==='train'&&x.note===name);return l?(l.at>=dayStart()?'today '+hm(l.at):new Date(l.at).toLocaleDateString(undefined,{weekday:'short',day:'numeric'}))+(l.by?' by '+l.by:''):'not this week'}
+function renderCmds(){
+ const s=[...cmds].sort((a,b)=>(a.order??0)-(b.order??0));
+ const n=s.length||1,got=s.filter(c=>c.stage===2).length,lrn=s.filter(c=>c.stage===1).length;
+ $('prog').innerHTML=`<em style="width:${got/n*100}%"></em><s style="width:${lrn/n*100}%"></s>`;
+ $('prog').title=got+' learned, '+lrn+' learning';
+ $('cmds').innerHTML=s.length?s.map(c=>`<div class="card cmd">
+  <h3>${esc(c.name)}</h3>
+  ${c.cue?`<span class="cue">Say: “${esc(c.cue)}”</span>`:''}
+  ${c.signal?`<p><b>Hand signal:</b> ${esc(c.signal)}</p>`:''}
+  ${c.how?`<p>${esc(c.how)}</p>`:''}
+  <p class="muted">Last practised: ${esc(lastPractised(c.name))}</p>
+  <div class="stage">${STAGES.map((x,i)=>`<button type="button" data-stage="${i}" data-id="${esc(c.id)}" aria-pressed="${(c.stage||0)===i}">${x}</button>`).join('')}</div>
+  <div class="row"><button type="button" class="pri" data-prac="${esc(c.id)}">Practised</button><button type="button" data-delcmd="${esc(c.id)}">Remove</button></div>
+ </div>`).join(''):'<p class="muted">No commands yet. Add your first below.</p>';
+}
+function renderRules(){
+ const s=[...rules].sort((a,b)=>(a.order??0)-(b.order??0));
+ $('rulesList').innerHTML=s.length?s.map(r=>`<li><div><span>${esc(r.text)}</span><button type="button" data-delrule="${esc(r.id)}" aria-label="Remove rule">✕</button></div></li>`).join(''):'<li class="muted">No rules yet.</li>';
+}
+
+function addLog(type,note){
+ if(!st)return;
+ let at=Date.now();const w=$('when').value;
+ if(w){const [h,m]=w.split(':');const d=new Date();d.setHours(+h,+m,0,0);if(d.getTime()>Date.now()+6e4)d.setDate(d.getDate()-1);at=d.getTime()}
+ const id=uid(),doc={type,at,by:$('who').value||'',note:note||''};
+ st.set('log',id,doc).catch(fail);
+ $('when').value='';$('note').value='';
+ toast((TYPES[type]?.l||'Training: '+note)+' logged at '+hm(at),()=>st.del('log',id).catch(fail));
+}
+$('btns').onclick=e=>{const b=e.target.closest('button[data-k]');if(b)addLog(b.dataset.k,$('note').value.trim())};
+
+function removeWithUndo(c,id,list,msg){const x=list.find(v=>v.id===id);st.del(c,id).catch(fail);if(x){const {id:_,...rest}=x;toast(msg,()=>st.set(c,id,rest).catch(fail))}}
+$('app').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||!st)return;
+ if(t.dataset.del)removeWithUndo('log',t.dataset.del,logs,'Entry deleted');
+ else if(t.dataset.stage)st.update('commands',t.dataset.id,{stage:+t.dataset.stage}).catch(fail);
+ else if(t.dataset.prac){const c=cmds.find(x=>x.id===t.dataset.prac);if(c)addLog('train',c.name)}
+ else if(t.dataset.delcmd)removeWithUndo('commands',t.dataset.delcmd,cmds,'Command removed');
+ else if(t.dataset.delrule)removeWithUndo('rules',t.dataset.delrule,rules,'Rule removed');
+});
+
+$('addCmd').onsubmit=e=>{e.preventDefault();const name=$('cmdName').value.trim();if(!name||!st)return;
+ st.set('commands',uid(),{name,cue:$('cmdCue').value.trim(),signal:'',how:'',stage:0,order:Math.max(0,...cmds.map(c=>c.order||0))+1}).catch(fail);
+ $('cmdName').value='';$('cmdCue').value=''};
+$('addRule').onsubmit=e=>{e.preventDefault();const text=$('ruleTxt').value.trim();if(!text||!st)return;
+ st.set('rules',uid(),{text,order:Math.max(0,...rules.map(c=>c.order||0))+1}).catch(fail);$('ruleTxt').value=''};
+
+const TABS=['today','commands','rules','schedule'];
+function show(t){document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS.forEach(s=>$(s).hidden=s!==t)}
+document.querySelector('[role=tablist]').onclick=e=>{const b=e.target.closest('[data-t]');if(b){show(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.includes(h))show(h)});
+
+/* settings */
+function renderShare(){
+ const sync=st?.mode==='sync';
+ $('shareTxt').textContent=sync?'This log is shared. Send the invite link to anyone in the family; opening it on their phone joins them to this log.':'Right now everything is saved on this phone only.';
+ $('shareBtns').innerHTML=sync?'<button type="button" class="pri" id="shareLink">Share invite link</button><button type="button" id="leave">Leave on this phone</button>':'<button type="button" class="pri" id="toSync">Set up family sharing</button>';
+}
+$('shareBtns').onclick=async e=>{
+ const id=e.target.id;
+ if(id==='shareLink'){const url=inviteLink();
+  if(navigator.share){try{await navigator.share({title:"Teddy's training",text:"Join Teddy's training log",url});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Invite link copied. Paste it in a message to the family.')}catch(err){prompt('Copy this invite link:',url)}}
+ if(id==='toSync'){$('setDlg').close();$('syncDlg').showModal()}
+ if(id==='leave'){if(confirm('Disconnect this phone from the family log? Nothing is deleted for anyone else.')){ls.del('pup-cfg');ls.del('pup-fam');ls.del('pup-mode');location.reload()}}
+};
+$('setBtn').onclick=()=>{$('sName').value=settings.name||'';$('sBorn').value=settings.born||'';$('sInt').value=settings.interval||120;$('sFam').value=(settings.family||[]).join(', ');renderShare();$('setDlg').showModal()};
+$('setCancel').onclick=()=>$('setDlg').close();
+$('setSave').onclick=()=>{if(!st)return;
+ const s={name:$('sName').value.trim(),born:$('sBorn').value,interval:Math.max(30,+$('sInt').value||120),family:$('sFam').value.split(',').map(x=>x.trim()).filter(Boolean)};
+ st.set('meta','settings',s).catch(fail);$('setDlg').close()};
+
+/* setup */
+$('goLocal').onclick=()=>{ls.set('pup-mode','local');start()};
+$('goSync').onclick=()=>$('syncDlg').showModal();
+$('syncCancel').onclick=()=>$('syncDlg').close();
+$('copyRules').onclick=async()=>{try{await navigator.clipboard.writeText($('rulesTxt').textContent);toast('Rules copied')}catch(e){toast('Select the rules and copy them by hand')}};
+$('syncGo').onclick=async()=>{
+ const cfg=parseCfg($('cfgTxt').value);
+ if(!cfg){$('cfgMsg').textContent='That doesn\'t look like a firebaseConfig block. It needs apiKey, projectId and appId.';return}
+ $('cfgMsg').textContent='Connecting…';
+ const fam=uid(20);
+ try{
+  const s=await fireStore(cfg,fam);
+  await Promise.race([s.isEmpty(),new Promise((_,r)=>setTimeout(()=>r(new Error('No answer from Firebase. Check you created the Firestore database.')),12000))]);
+  ls.set('pup-cfg',JSON.stringify(cfg));ls.set('pup-fam',fam);ls.set('pup-mode','sync');
+  location.hash='';location.reload();
+ }catch(e){$('cfgMsg').textContent='Could not connect: '+(e.message||e)+' Check the rules were published and the config is complete.'}
+};
+
+async function start(){
+ const mode=ls.get('pup-mode');
+ if(!mode){$('setup').hidden=false;$('app').hidden=true;$('dueRow').hidden=true;$('whoBox').hidden=true;return}
+ $('setup').hidden=true;$('app').hidden=false;$('dueRow').hidden=false;$('whoBox').hidden=false;
+ if(mode==='sync'){
+  banner('Connecting to the family log…');
+  try{st=await fireStore(JSON.parse(ls.get('pup-cfg')),ls.get('pup-fam'))}catch(e){banner('Could not load the family log. Check your internet connection and reopen the app.');return}
+  banner('');
+  const err=e=>banner('Could not load: '+(e?.message||e));
+  st.sub('log',x=>{gotLogs=true;logs=x;renderLog();renderCmds()},err);
+  st.sub('commands',x=>{cmds=x;renderCmds()},err);
+  st.sub('rules',x=>{rules=x;renderRules()},err);
+  st.sub('meta',x=>{settings={...(x.find(d=>d.id==='settings')||{})};renderHead();renderDue()},err);
+  try{if(await st.isEmpty())seed()}catch(e){}
+ }else{
+  st=localStore();
+  if(st.empty)seed();
+  st.sub('log',x=>{gotLogs=true;logs=x;renderLog();renderCmds()});
+  st.sub('commands',x=>{cmds=x;renderCmds()});
+  st.sub('rules',x=>{rules=x;renderRules()});
+  st.sub('meta',x=>{settings={...(x.find(d=>d.id==='settings')||{})};renderHead();renderDue()});
+ }
+}
+
+/* join from an invite link */
+if(location.hash.startsWith('#join=')){
+ try{const {c,f}=JSON.parse(atob(decodeURIComponent(location.hash.slice(6))));
+  if(c?.apiKey&&f){ls.set('pup-cfg',JSON.stringify(c));ls.set('pup-fam',f);ls.set('pup-mode','sync');setTimeout(()=>toast('You\'ve joined the family log. Pick your name in Settings.'),800)}
+ }catch(e){}
+ history.replaceState(null,'',location.pathname);
+}
+{const h=location.hash.slice(1);if(TABS.includes(h))show(h)}
+setInterval(renderDue,30000);
+renderHead();renderLog();renderCmds();renderRules();
+start();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
